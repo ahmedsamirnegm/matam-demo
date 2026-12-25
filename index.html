@@ -43,14 +43,21 @@
   @keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(-7px)}}
 
   .brand{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1rem;
-    position:relative;margin:0 0 .5rem;color:var(--gold)}
+    position:relative;margin:0 0 .7rem;padding-bottom:.55rem;color:var(--gold)}
+  .brand::after{content:'';position:absolute;inset-inline:12%;bottom:0;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(216,162,74,.35),transparent)}
   .brand .em{width:34px;height:34px;flex:0 0 auto}
   .brand .nm{font-size:.73rem;font-weight:700;letter-spacing:.14em;color:var(--gold-2);opacity:.95;white-space:nowrap}
   .brand .adm{line-height:0;opacity:.17;text-decoration:none;padding:2px 6px;margin-top:-1px}
   .brand .adm svg{width:11px;height:11px;color:var(--ink)}
   .brand .adm:active{opacity:.6}
-  .cover .brand{position:absolute;inset-inline:0;top:calc(34px + env(safe-area-inset-top));margin:0;z-index:2}
-  .cover .brand .nm{color:#f6e3c2}
+  .cover-top{position:absolute;inset-inline:0;top:0;height:190px;z-index:1;pointer-events:none;
+    background:linear-gradient(180deg,rgba(8,7,6,.94) 0%,rgba(8,7,6,.82) 34%,rgba(8,7,6,.42) 70%,rgba(8,7,6,0) 100%)}
+  .cover .brand{position:absolute;inset-inline:0;top:calc(34px + env(safe-area-inset-top));margin:0;z-index:2;
+    padding-bottom:.5rem}
+  .cover .brand::after{background:linear-gradient(90deg,transparent,rgba(216,162,74,.55),transparent)}
+  .cover .brand .em{width:42px;height:42px}
+  .cover .brand .nm{color:#f8e7c8;font-size:.92rem;letter-spacing:.2em}
   .p-head{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 .55rem}
   .p-head h2{margin:0;font-size:1.34rem;font-weight:800;letter-spacing:-.2px}
   .p-head h2 span{display:block;font-size:.7rem;font-weight:500;color:var(--gold);letter-spacing:.22em;margin-bottom:.2rem}
@@ -132,7 +139,7 @@ function sectionHTML(sec, i){
 function coverHTML(r){
   return '<section class="page cover">' +
     (r.hero ? '<img class="cover-img" src="' + r.hero + '" alt="">' : '') +
-    '<div class="cover-shade"></div>' + brandHTML(r) + '<div class="cover-in">' +
+    '<div class="cover-shade"></div><div class="cover-top"></div>' + brandHTML(r) + '<div class="cover-in">' +
     '<span class="kicker">منيو إلكتروني</span>' +
     '<h1>' + esc(r.line1) + '<br>' + esc(r.line2) + '</h1>' + ORN +
     '<p>' + esc(r.desc) + '</p>' +
