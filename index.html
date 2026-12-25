@@ -42,18 +42,15 @@
   .swipe i{display:block;font-size:1.1rem;color:var(--gold);animation:nudge 1.8s ease-in-out infinite;font-style:normal}
   @keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(-7px)}}
 
-  .brand{display:flex;align-items:center;justify-content:center;gap:.42rem;position:relative;
-    margin:0 0 .45rem;color:var(--gold)}
-  .brand .em{width:21px;height:21px;flex:0 0 auto;opacity:.95}
-  .brand .nm{font-size:.79rem;font-weight:700;letter-spacing:.17em;color:var(--gold-2);opacity:.92;white-space:nowrap}
-  .brand .adm{position:absolute;inset-inline-end:0;top:50%;transform:translateY(-50%);
-    line-height:0;opacity:.16;text-decoration:none;padding:4px}
-  .brand .adm svg{width:12px;height:12px;color:var(--ink)}
-  .brand .adm:active{opacity:.55}
-  .cover .brand{position:absolute;inset-inline:0;top:calc(30px + env(safe-area-inset-top));margin:0;z-index:2}
+  .brand{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1rem;
+    position:relative;margin:0 0 .5rem;color:var(--gold)}
+  .brand .em{width:34px;height:34px;flex:0 0 auto}
+  .brand .nm{font-size:.73rem;font-weight:700;letter-spacing:.14em;color:var(--gold-2);opacity:.95;white-space:nowrap}
+  .brand .adm{line-height:0;opacity:.17;text-decoration:none;padding:2px 6px;margin-top:-1px}
+  .brand .adm svg{width:11px;height:11px;color:var(--ink)}
+  .brand .adm:active{opacity:.6}
+  .cover .brand{position:absolute;inset-inline:0;top:calc(34px + env(safe-area-inset-top));margin:0;z-index:2}
   .cover .brand .nm{color:#f6e3c2}
-  .cover .brand .adm{inset-inline-end:16px;opacity:.2}
-  .cover .brand .adm svg{color:#f4eee4}
   .p-head{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 .55rem}
   .p-head h2{margin:0;font-size:1.34rem;font-weight:800;letter-spacing:-.2px}
   .p-head h2 span{display:block;font-size:.7rem;font-weight:500;color:var(--gold);letter-spacing:.22em;margin-bottom:.2rem}
@@ -108,7 +105,7 @@
 </div>
 
 <script>
-var EMB = '<svg class="em" viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="18.4" stroke="currentColor" stroke-opacity=".5" stroke-width="1"/><circle cx="20" cy="20" r="14.2" stroke="currentColor" stroke-opacity=".26" stroke-width="1"/><path d="M20 8.2l2.95 8.85 8.85 2.95-8.85 2.95L20 31.8l-2.95-8.85L8.2 20l8.85-2.95z" stroke="currentColor" stroke-width="1"/><circle cx="20" cy="20" r="1.35" fill="currentColor"/></svg>';
+var EMB = '<svg class="em" viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="32" r="30.2" stroke="currentColor" stroke-opacity=".85" stroke-width="1.3"/><circle cx="32" cy="32" r="26.2" stroke="currentColor" stroke-opacity=".3" stroke-width=".7"/><text x="32" y="32" text-anchor="middle" dominant-baseline="central" font-family="Tajawal,system-ui,sans-serif" font-size="22" font-weight="700" fill="currentColor">أ.س</text></svg>';
 var LOCK = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4.6" y="10.4" width="14.8" height="10.4" rx="2.6" stroke="currentColor" stroke-width="1.7"/><path d="M8.1 10.4V8a3.9 3.9 0 017.8 0v2.4" stroke="currentColor" stroke-width="1.7"/></svg>';
 function brandHTML(r){
   return '<div class="brand">' + EMB + '<span class="nm">' + esc(r.name) + '</span>' +
@@ -136,7 +133,7 @@ function coverHTML(r){
   return '<section class="page cover">' +
     (r.hero ? '<img class="cover-img" src="' + r.hero + '" alt="">' : '') +
     '<div class="cover-shade"></div>' + brandHTML(r) + '<div class="cover-in">' +
-    '<span class="kicker">' + esc(r.name) + '</span>' +
+    '<span class="kicker">منيو إلكتروني</span>' +
     '<h1>' + esc(r.line1) + '<br>' + esc(r.line2) + '</h1>' + ORN +
     '<p>' + esc(r.desc) + '</p>' +
     '<a class="cta" href="https://wa.me/' + esc(r.phone) + '">اطلب على واتساب</a></div>' +
