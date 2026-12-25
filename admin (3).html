@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>إدارة المنيو</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0d0b09">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0d0b09;--card:#17130f;--line:rgba(245,238,228,.12);--gold:#d8a24a;--gold-2:#f0c07a;--ink:#f4eee4;--muted:#a2937f;--ok:#1f7a4d;--bad:#a4342b}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Tajawal",system-ui,Tahoma,sans-serif;padding:18px 14px 40px}
+  h1{font-size:1.2rem;margin:0 0 .2rem}
+  .sub{color:var(--muted);font-size:.8rem;margin:0 0 1rem;line-height:1.6}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem;margin-bottom:.8rem}
+  label{display:block;font-size:.78rem;color:var(--muted);margin:.55rem 0 .25rem}
+  input,select,textarea{width:100%;background:#0f0c09;border:1px solid var(--line);color:var(--ink);
+    border-radius:10px;padding:.6rem .7rem;font-family:inherit;font-size:.9rem}
+  input[type=file]{padding:.4rem;font-size:.8rem}
+  button{font-family:inherit;font-weight:700;font-size:.9rem;border-radius:11px;border:1px solid var(--line);
+    background:#221b15;color:var(--ink);padding:.7rem 1rem;cursor:pointer}
+  button.primary{background:var(--ok);border-color:transparent;color:#fff}
+  button.gold{background:var(--gold);border-color:transparent;color:#20160a}
+  button.small{padding:.42rem .7rem;font-size:.78rem}
+  button.danger{color:#ffb3aa;border-color:rgba(164,52,43,.5)}
+  .row{display:flex;gap:.5rem;align-items:center}
+  .row > *{flex:1}
+  .row .fit{flex:0 0 auto}
+  .msg{font-size:.82rem;padding:.6rem .8rem;border-radius:10px;margin-top:.6rem;display:none}
+  .msg.ok{display:block;background:rgba(31,122,77,.18);border:1px solid rgba(31,122,77,.5)}
+  .msg.err{display:block;background:rgba(164,52,43,.18);border:1px solid rgba(164,52,43,.5)}
+  .hidden{display:none!important}
+  .thumb{width:64px;height:52px;border-radius:8px;object-fit:cover;background:#221b15;flex:0 0 auto}
+  .item{border:1px solid var(--line);border-radius:12px;padding:.7rem;margin-bottom:.6rem;background:#131009}
+  .sec-title{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin:0 0 .6rem}
+  .sec-title h2{font-size:1rem;margin:0;color:var(--gold-2)}
+  .hint{font-size:.74rem;color:var(--muted);line-height:1.7;margin:.4rem 0 0}
+  a{color:var(--gold-2)}
+  .bar-actions{display:flex;gap:.6rem;position:sticky;bottom:0;background:linear-gradient(180deg,rgba(13,11,9,0),var(--bg) 40%);padding:.8rem 0 .2rem}
+  .bar-actions button{flex:1}
+</style>
+</head>
+<body>
+
+<div id="screenLogin">
+  <h1>إدارة المنيو</h1>
+  <p class="sub">الصفحة دي لصاحب المطعم بس. من غير الدخول، الزوار بيشوفوا المنيو ومايقدروش يعدّلوا حاجة.</p>
+
+  <div class="card" id="boxSetup">
+    <b>أول مرة: اختار كلمة سر</b>
+    <p class="hint">كلمة السر دي بتفتح الشاشة على الجهاز ده بس. خليها حاجة تعرفها انت لوحدك.</p>
+    <label>كلمة السر</label><input id="pw1" type="password" autocomplete="new-password">
+    <label>تأكيد كلمة السر</label><input id="pw2" type="password" autocomplete="new-password">
+    <div class="row" style="margin-top:.8rem"><button class="gold" id="btnCreatePw">حفظ كلمة السر</button></div>
+    <div class="msg" id="msgPw"></div>
+  </div>
+
+  <div class="card hidden" id="boxLogin">
+    <label>كلمة السر</label><input id="pwLogin" type="password" autocomplete="current-password">
+    <div class="row" style="margin-top:.8rem"><button class="gold" id="btnLogin">دخول</button></div>
+    <div class="msg" id="msgLogin"></div>
+  </div>
+</div>
+
+<div id="screenAdmin" class="hidden">
+  <h1>تعديل المنيو <button class="small" id="btnLock" style="float:left;margin-top:.35rem">خروج</button></h1>
+  <p class="sub">عدّل الاسم أو السعر أو الصورة، وبعدها اضغط «حفظ ونشر». التغيير بيظهر على نفس لينك المنيو خلال دقيقة تقريبًا.</p>
+
+  <div class="card" id="boxConn">
+    <b>ربط GitHub</b>
+    <p class="hint">بيتحفظ على الجهاز ده بس، ومش بيتكتب في الموقع ولا بيظهر لأي زائر.</p>
+    <div class="row">
+      <div><label>صاحب الحساب</label><input id="ghOwner" placeholder="ahmedsamirnegm"></div>
+      <div><label>اسم المستودع</label><input id="ghRepo" placeholder="matam-demo"></div>
+    </div>
+    <label>التوكن (Contents: Read and write على المستودع ده بس)</label>
+    <input id="ghToken" type="password" placeholder="github_pat_...">
+    <div class="row" style="margin-top:.7rem">
+      <button class="small" id="btnSaveConn">حفظ الربط</button>
+      <button class="small danger" id="btnForget">مسح الربط من الجهاز</button>
+    </div>
+    <div class="msg" id="msgConn"></div>
+  </div>
+
+  <div class="card">
+    <b>بيانات المطعم</b>
+    <div class="row"><div><label>الاسم</label><input data-r="name"></div><div><label>رقم الواتساب (بدون +)</label><input data-r="phone"></div></div>
+    <label>سطر العنوان الأول</label><input data-r="line1">
+    <label>سطر العنوان التاني</label><input data-r="line2">
+    <label>الوصف</label><input data-r="desc">
+    <label>العنوان (استخدم | للفاصل بين سطرين)</label><input data-r="address">
+    <label>الرقم كما يظهر للزوار</label><input data-r="phoneDisplay">
+    <div id="hoursBox"></div>
+  </div>
+
+  <div id="sectionsBox"></div>
+
+  <div class="card">
+    <button class="small" id="btnAddSection">+ إضافة قسم جديد</button>
+  </div>
+
+  <div class="bar-actions">
+    <button class="primary" id="btnSave">حفظ ونشر</button>
+    <a href="index.html" target="_blank" style="flex:1"><button style="width:100%">شوف المنيو</button></a>
+  </div>
+  <div class="msg" id="msgSave"></div>
+  <p class="hint" id="lastSave"></p>
+</div>
+
+<script>
+var LS_PW = 'menu_admin_pw_v1', LS_GH = 'menu_admin_gh_v1';
+var state = null, gh = null;
+
+function $(s, r){ return (r || document).querySelector(s); }
+function el(tag, cls, html){ var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+function show(id){ $(id).classList.remove('hidden'); }
+function hide(id){ $(id).classList.add('hidden'); }
+function msg(id, text, ok){ var m = $(id); m.className = 'msg ' + (ok ? 'ok' : 'err'); m.textContent = text; }
+
+function sha256(s){
+  return crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)).then(function(b){
+    return Array.from(new Uint8Array(b)).map(function(x){ return x.toString(16).padStart(2,'0'); }).join('');
+  });
+}
+
+function b64utf8(str){
+  var bytes = new TextEncoder().encode(str), bin = '';
+  for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin);
+}
+
+function loadJSON(url){
+  return fetch(url, {cache:'no-store'}).then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+}
+
+/* ---------- boot ---------- */
+loadJSON('menu.json?v=' + Date.now()).then(function(d){ state = d; }).catch(function(e){
+  console.error(e);
+});
+
+var pwHash = localStorage.getItem(LS_PW);
+if (pwHash) { hide('#boxSetup'); show('#boxLogin'); } else { show('#boxSetup'); hide('#boxLogin'); }
+
+$('#btnCreatePw').addEventListener('click', function(){
+  var a = $('#pw1').value.trim(), b = $('#pw2').value.trim();
+  if (a.length < 4) return msg('#msgPw', 'كلمة السر قصيرة، خليها ٤ حروف على الأقل.', false);
+  if (a !== b) return msg('#msgPw', 'كلمتين السر مش متطابقين.', false);
+  sha256(a).then(function(h){ localStorage.setItem(LS_PW, h); msg('#msgPw', 'اتحفظت. افتح الشاشة دلوقتي.', true); enterAdmin(); });
+});
+
+$('#btnLogin').addEventListener('click', function(){
+  var v = $('#pwLogin').value.trim();
+  sha256(v).then(function(h){
+    if (h === localStorage.getItem(LS_PW)) { enterAdmin(); }
+    else { msg('#msgLogin', 'كلمة السر غلط.', false); }
+  });
+});
+
+$('#btnLock').addEventListener('click', function(){
+  hide('#screenAdmin'); hide('#boxSetup'); show('#boxLogin'); show('#screenLogin');
+  $('#pwLogin').value = ''; $('#msgLogin').textContent = '';
+});
+
+function enterAdmin(){
+  hide('#screenLogin'); show('#screenAdmin');
+  var saved = localStorage.getItem(LS_GH);
+  if (saved) { try { gh = JSON.parse(saved); } catch(e){} }
+  if (gh) {
+    $('#ghOwner').value = gh.owner || ''; $('#ghRepo').value = gh.repo || ''; $('#ghToken').value = gh.token || '';
+    $('#boxConn').classList.add('hidden');
+  }
+  var tries = 0;
+  (function waitData(){
+    if (state) { renderAdmin(); return; }
+    if (++tries > 40) { msg('#msgSave', 'مش قادر أحمّل ملف المنيو. اتأكد إن menu.json موجود.', false); return; }
+    setTimeout(waitData, 150);
+  })();
+}
+
+/* ---------- connection ---------- */
+$('#btnSaveConn').addEventListener('click', function(){
+  var o = $('#ghOwner').value.trim(), r = $('#ghRepo').value.trim(), t = $('#ghToken').value.trim();
+  if (!o || !r || !t) return msg('#msgConn', 'كمّل الثلاث خانات.', false);
+  gh = {owner:o, repo:r, token:t, path:'menu.json', branch:'main'};
+  localStorage.setItem(LS_GH, JSON.stringify(gh));
+  msg('#msgConn', 'اتحفظ الربط على الجهاز ده.', true);
+});
+$('#btnForget').addEventListener('click', function(){
+  localStorage.removeItem(LS_GH); gh = null;
+  $('#ghToken').value = ''; $('#boxConn').classList.remove('hidden');
+  msg('#msgConn', 'اتمسح من الجهاز.', true);
+});
+
+/* ---------- render editor ---------- */
+function renderAdmin(){
+  document.querySelectorAll('[data-r]').forEach(function(inp){
+    inp.value = state.restaurant[inp.getAttribute('data-r')] || '';
+    inp.oninput = function(){ state.restaurant[inp.getAttribute('data-r')] = inp.value; };
+  });
+
+  var hb = $('#hoursBox'); hb.innerHTML = '';
+  (state.restaurant.hours || []).forEach(function(h, i){
+    var row = el('div', 'row');
+    row.style.marginTop = '.4rem';
+    var a = el('input'); a.value = h[0]; a.oninput = function(){ state.restaurant.hours[i][0] = a.value; };
+    var b = el('input'); b.value = h[1]; b.oninput = function(){ state.restaurant.hours[i][1] = b.value; };
+    var d = el('button', 'small danger fit', '×');
+    d.onclick = function(){ state.restaurant.hours.splice(i,1); renderAdmin(); };
+    row.appendChild(a); row.appendChild(b); row.appendChild(d);
+    hb.appendChild(row);
+  });
+  var addH = el('button', 'small', '+ سطر مواعيد');
+  addH.style.marginTop = '.5rem';
+  addH.onclick = function(){ (state.restaurant.hours = state.restaurant.hours || []).push(['', '']); renderAdmin(); };
+  hb.appendChild(addH);
+
+  var box = $('#sectionsBox'); box.innerHTML = '';
+  state.sections.forEach(function(sec, si){
+    var card = el('div', 'card');
+    var head = el('div', 'sec-title');
+    head.innerHTML = '<h2>قسم ' + (si + 1) + '</h2>';
+    var del = el('button', 'small danger', 'حذف القسم');
+    del.onclick = function(){ if (confirm('تحذف القسم كله؟')) { state.sections.splice(si,1); renderAdmin(); } };
+    head.appendChild(del);
+    card.appendChild(head);
+
+    var t1 = el('input'); t1.value = sec.title || ''; t1.placeholder = 'عنوان القسم';
+    t1.oninput = function(){ sec.title = t1.value; };
+    card.appendChild(t1);
+    var t2 = el('input'); t2.value = sec.kicker || ''; t2.placeholder = 'سطر صغير فوق العنوان (اختياري)';
+    t2.style.marginTop = '.4rem';
+    t2.oninput = function(){ sec.kicker = t2.value; };
+    card.appendChild(t2);
+
+    (sec.items || []).forEach(function(it, ii){
+      var box2 = el('div', 'item');
+      var top = el('div', 'row');
+      var img = el('img', 'thumb');
+      img.src = it.img || '';
+      var file = el('input'); file.type = 'file'; file.accept = 'image/*';
+      file.onchange = function(){
+        var f = file.files[0]; if (!f) return;
+        var rd = new FileReader();
+        rd.onload = function(){
+          var im = new Image();
+          im.onload = function(){
+            var max = 760, w = im.width, h = im.height;
+            if (w > max || h > max) { var s = max / Math.max(w, h); w = Math.round(w*s); h = Math.round(h*s); }
+            var cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+            cv.getContext('2d').drawImage(im, 0, 0, w, h);
+            it.img = cv.toDataURL('image/jpeg', 0.72);
+            img.src = it.img;
+          };
+          im.src = rd.result;
+        };
+        rd.readAsDataURL(f);
+      };
+      top.appendChild(img); top.appendChild(file);
+      box2.appendChild(top);
+
+      var nm = el('input'); nm.value = it.name || ''; nm.placeholder = 'اسم الصنف';
+      nm.oninput = function(){ it.name = nm.value; };
+      box2.appendChild(nm);
+
+      var ds = el('input'); ds.value = it.desc || ''; ds.placeholder = 'وصف قصير';
+      ds.style.marginTop = '.35rem';
+      ds.oninput = function(){ it.desc = ds.value; };
+      box2.appendChild(ds);
+
+      var pr = el('input'); pr.type = 'number'; pr.value = it.price; pr.placeholder = 'السعر';
+      pr.style.marginTop = '.35rem';
+      pr.oninput = function(){ it.price = pr.value; };
+      box2.appendChild(pr);
+
+      var rm = el('button', 'small danger', 'حذف الصنف');
+      rm.style.marginTop = '.45rem';
+      rm.onclick = function(){ sec.items.splice(ii,1); renderAdmin(); };
+      box2.appendChild(rm);
+      card.appendChild(box2);
+    });
+
+    var addI = el('button', 'small', '+ إضافة صنف');
+    addI.onclick = function(){ (sec.items = sec.items || []).push({name:'', desc:'', price:'', img:''}); renderAdmin(); };
+    card.appendChild(addI);
+    box.appendChild(card);
+  });
+}
+
+$('#btnAddSection').addEventListener('click', function(){
+  state.sections.push({id:'sec' + Date.now(), kicker:'', title:'قسم جديد', items:[{name:'',desc:'',price:'',img:''}]});
+  renderAdmin();
+});
+
+/* ---------- save to GitHub ---------- */
+function ghHeaders(){
+  return {'Authorization':'Bearer ' + gh.token, 'Accept':'application/vnd.github+json', 'Content-Type':'application/json'};
+}
+
+$('#btnSave').addEventListener('click', function(){
+  if (!gh || !gh.token) { msg('#msgSave', 'محتاج تربط GitHub الأول (فوق).', false); return; }
+  var btn = $('#btnSave'); btn.disabled = true; btn.textContent = 'بيحفظ...';
+  var api = 'https://api.github.com/repos/' + gh.owner + '/' + gh.repo + '/contents/' + gh.path;
+  var body = JSON.stringify(state, null, 1);
+
+  fetch(api + '?ref=' + (gh.branch || 'main'), {headers: ghHeaders(), cache:'no-store'})
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(existing){
+      var payload = {message: 'تحديث المنيو ' + new Date().toISOString().slice(0,16).replace('T',' '), content: b64utf8(body), branch: gh.branch || 'main'};
+      if (existing && existing.sha) payload.sha = existing.sha;
+      return fetch(api, {method:'PUT', headers: ghHeaders(), body: JSON.stringify(payload)});
+    })
+    .then(function(r){
+      if (!r.ok) return r.json().then(function(e){ throw new Error((e && e.message) || ('HTTP ' + r.status)); });
+      return r.json();
+    })
+    .then(function(res){
+      var t = new Date().toLocaleTimeString('ar-EG', {hour:'2-digit', minute:'2-digit'});
+      msg('#msgSave', 'اتحفظ ونُشر. التغيير بيظهر على المنيو خلال دقيقة تقريبًا.', true);
+      $('#lastSave').textContent = 'آخر حفظ: ' + t + ' — ' + ((res.commit && res.commit.sha) || '').slice(0,7);
+    })
+    .catch(function(e){
+      msg('#msgSave', 'الحفظ فشل: ' + e.message + '. اتأكد إن التوكن عنده صلاحية Contents: Read and write على المستودع.', false);
+    })
+    .then(function(){ btn.disabled = false; btn.textContent = 'حفظ ونشر'; });
+});
+</script>
+</body>
+</html>
