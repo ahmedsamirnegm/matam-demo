@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>منيو | مطعمك هنا</title>
+<meta name="description" content="منيو إلكتروني: كل قسم صفحة، صور الأكل والأسعار، واطلب على واتساب.">
+<meta name="theme-color" content="#0d0b09">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0d0b09; --card:#17130f; --line:rgba(245,238,228,.09);
+    --gold:#d8a24a; --gold-2:#f0c07a; --ink:#f4eee4; --muted:#a2937f;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);
+    font-family:"Tajawal",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;overflow:hidden}
+  .demo-bar{position:fixed;inset-inline:0;top:0;z-index:30;background:var(--gold);color:#20160a;
+    text-align:center;font-size:12.5px;font-weight:700;padding:7px 10px;letter-spacing:.2px}
+  .frame{position:fixed;top:30px;bottom:62px;left:8px;right:8px;z-index:19;pointer-events:none;
+    border:1px solid rgba(216,162,74,.30);border-radius:16px}
+  .frame::after{content:'';position:absolute;inset:4px;border:1px solid rgba(216,162,74,.13);border-radius:12px}
+  .pager{display:flex;height:100dvh;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;
+    scrollbar-width:none;-ms-overflow-style:none}
+  .pager::-webkit-scrollbar{display:none}
+  .page{flex:0 0 100%;width:100%;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;
+    overflow-y:auto;overflow-x:hidden;padding:calc(33px + env(safe-area-inset-top)) 16px 92px;
+    background:radial-gradient(120% 60% at 50% 0%,#1a1511 0%,var(--bg) 62%)}
+
+  .cover{padding:0;position:relative;overflow:hidden}
+  .cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .cover-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,7,6,.55) 0%,rgba(8,7,6,.35) 35%,rgba(8,7,6,.92) 78%,#0d0b09 100%)}
+  .cover-in{position:absolute;inset-inline:0;bottom:0;padding:0 22px 126px;text-align:center}
+  .cover .kicker{color:var(--gold-2);font-size:12.5px;font-weight:700;letter-spacing:.28em}
+  .cover h1{font-size:2.05rem;font-weight:800;margin:.35rem 0 .5rem;line-height:1.25}
+  .cover p{color:#d9cbb8;font-size:.9rem;margin:0 auto 1.05rem;max-width:26ch;line-height:1.6}
+  .cover .cta{display:inline-flex;align-items:center;gap:.5rem;background:#1f7a4d;color:#fff;text-decoration:none;
+    font-weight:700;font-size:.96rem;padding:.82rem 1.45rem;border-radius:999px}
+  .swipe{position:absolute;inset-inline:0;bottom:82px;text-align:center;color:#b8a794;font-size:.76rem}
+  .swipe i{display:block;font-size:1.1rem;color:var(--gold);animation:nudge 1.8s ease-in-out infinite;font-style:normal}
+  @keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(-7px)}}
+
+  .brand{display:flex;align-items:center;justify-content:center;gap:.42rem;position:relative;
+    margin:0 0 .45rem;color:var(--gold)}
+  .brand .em{width:21px;height:21px;flex:0 0 auto;opacity:.95}
+  .brand .nm{font-size:.79rem;font-weight:700;letter-spacing:.17em;color:var(--gold-2);opacity:.92;white-space:nowrap}
+  .brand .adm{position:absolute;inset-inline-end:0;top:50%;transform:translateY(-50%);
+    line-height:0;opacity:.16;text-decoration:none;padding:4px}
+  .brand .adm svg{width:12px;height:12px;color:var(--ink)}
+  .brand .adm:active{opacity:.55}
+  .cover .brand{position:absolute;inset-inline:0;top:calc(30px + env(safe-area-inset-top));margin:0;z-index:2}
+  .cover .brand .nm{color:#f6e3c2}
+  .cover .brand .adm{inset-inline-end:16px;opacity:.2}
+  .cover .brand .adm svg{color:#f4eee4}
+  .p-head{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 .55rem}
+  .p-head h2{margin:0;font-size:1.34rem;font-weight:800;letter-spacing:-.2px}
+  .p-head h2 span{display:block;font-size:.7rem;font-weight:500;color:var(--gold);letter-spacing:.22em;margin-bottom:.2rem}
+  .p-head .count{font-size:.74rem;color:var(--muted)}
+  .orn{display:block;width:100%;height:13px;color:var(--gold);margin:-.1rem 0 .5rem;opacity:.95}
+  .cover .orn{width:170px;margin:.2rem auto .9rem}
+  .dishes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.38rem}
+  .dish{display:flex;align-items:center;gap:.7rem;background:var(--card);border:1px solid rgba(216,162,74,.30);
+    border-radius:14px;padding:.42rem;box-shadow:0 10px 22px -18px #000;position:relative}
+  .dish::before,.dish::after{content:'';position:absolute;width:13px;height:13px;
+    border:1px solid rgba(216,162,74,.62);pointer-events:none}
+  .dish::before{top:3px;right:3px;border-left:0;border-bottom:0;border-top-right-radius:7px}
+  .dish::after{bottom:3px;left:3px;border-right:0;border-top:0;border-bottom-left-radius:7px}
+  .dish img{flex:0 0 40%;width:40%;height:76px;border-radius:10px;object-fit:cover;background:#221b15}
+  .dish .txt{flex:1 1 auto;min-width:0}
+  .dish b{display:block;font-size:.95rem;font-weight:700;line-height:1.3}
+  .dish small{display:block;font-size:.71rem;color:var(--muted);margin-top:.12rem;line-height:1.35}
+  .price{flex:0 0 auto;font-weight:800;font-size:.98rem;color:var(--gold-2);white-space:nowrap;padding-inline-end:.2rem}
+  .price em{font-style:normal;font-size:.64rem;color:var(--muted);font-weight:500;margin-inline-start:2px}
+  .note{margin:.7rem .2rem 0;font-size:.74rem;color:var(--muted);line-height:1.6}
+
+  .info{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem;margin-bottom:.7rem}
+  .info h3{margin:0 0 .45rem;font-size:.98rem;color:var(--gold-2)}
+  .info p{margin:0;color:#cfc2b0;font-size:.86rem;line-height:1.7}
+  .hours{list-style:none;margin:.3rem 0 0;padding:0}
+  .hours li{display:flex;justify-content:space-between;font-size:.82rem;padding:.3rem 0;border-bottom:1px dashed var(--line);color:#cfc2b0}
+  .hours li:last-child{border:0}
+  .hours b{color:var(--ink);font-weight:700}
+
+  .dots{position:fixed;inset-inline:0;bottom:70px;z-index:25;display:flex;justify-content:center;gap:6px}
+  .dots i{width:6px;height:6px;border-radius:999px;background:rgba(245,238,228,.26);transition:.25s}
+  .dots i.on{width:20px;background:var(--gold)}
+  .bar{position:fixed;inset-inline:0;bottom:0;z-index:28;display:flex;gap:.6rem;padding:.55rem 14px calc(.55rem + env(safe-area-inset-bottom));
+    background:linear-gradient(180deg,rgba(13,11,9,.2),rgba(13,11,9,.96) 55%)}
+  .bar a{flex:1;text-align:center;text-decoration:none;font-weight:700;font-size:.9rem;padding:.78rem 0;border-radius:13px}
+  .bar .wa{background:#1f7a4d;color:#fff}
+  .bar .call{background:#221b15;color:var(--ink);border:1px solid var(--line)}
+  @media (min-width:760px){
+    .page{padding-inline:max(16px,calc((100% - 500px)/2))}
+    .bar{inset-inline:auto;left:50%;transform:translateX(-50%);width:500px;border-radius:16px 16px 0 0}
+  }
+</style>
+</head>
+<body>
+<div class="demo-bar">نموذج تجريبي — الأسعار والبيانات للتوضيح</div>
+<div class="frame" aria-hidden="true"></div>
+<div class="pager" id="pager"></div>
+<div class="dots" id="dots"></div>
+<div class="bar" id="bar">
+  <a class="wa" id="waBtn" href="#">اطلب على واتساب</a>
+  <a class="call" id="callBtn" href="#">اتصال</a>
+</div>
+
+<script>
+var EMB = '<svg class="em" viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="18.4" stroke="currentColor" stroke-opacity=".5" stroke-width="1"/><circle cx="20" cy="20" r="14.2" stroke="currentColor" stroke-opacity=".26" stroke-width="1"/><path d="M20 8.2l2.95 8.85 8.85 2.95-8.85 2.95L20 31.8l-2.95-8.85L8.2 20l8.85-2.95z" stroke="currentColor" stroke-width="1"/><circle cx="20" cy="20" r="1.35" fill="currentColor"/></svg>';
+var LOCK = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4.6" y="10.4" width="14.8" height="10.4" rx="2.6" stroke="currentColor" stroke-width="1.7"/><path d="M8.1 10.4V8a3.9 3.9 0 017.8 0v2.4" stroke="currentColor" stroke-width="1.7"/></svg>';
+function brandHTML(r){
+  return '<div class="brand">' + EMB + '<span class="nm">' + esc(r.name) + '</span>' +
+    '<a class="adm" href="admin.html" aria-label="إدارة المنيو" title="إدارة المنيو">' + LOCK + '</a></div>';
+}
+var ORN = '<svg class="orn" viewBox="0 0 240 14" fill="none" aria-hidden="true"><path d="M4 7h78" stroke="currentColor" stroke-opacity=".45" stroke-width="1"/><path d="M158 7h78" stroke="currentColor" stroke-opacity=".45" stroke-width="1"/><path d="M120 2.2l4.8 4.8-4.8 4.8-4.8-4.8z" stroke="currentColor" stroke-width="1"/><circle cx="120" cy="7" r="1.1" fill="currentColor"/><path d="M96 7c3.4-3.4 7-3.4 10.4 0-3.4 3.4-7 3.4-10.4 0z" stroke="currentColor" stroke-opacity=".55" stroke-width="1"/><path d="M133.6 7c3.4-3.4 7-3.4 10.4 0-3.4 3.4-7 3.4-10.4 0z" stroke="currentColor" stroke-opacity=".55" stroke-width="1"/></svg>';
+
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
+
+function dishHTML(it){
+  var price = (it.price === '' || it.price == null) ? '' : esc(it.price) + '<em>ج.م</em>';
+  var img = it.img ? '<img src="' + it.img + '" alt="' + esc(it.name) + '">' : '<img alt="">';
+  return '<li class="dish">' + img + '<div class="txt"><b>' + esc(it.name) + '</b>' +
+         (it.desc ? '<small>' + esc(it.desc) + '</small>' : '') + '</div><div class="price">' + price + '</div></li>';
+}
+
+function sectionHTML(sec, i){
+  var items = (sec.items || []).map(dishHTML).join('');
+  return '<section class="page">' + brandHTML(window.__R) + '<div class="p-head"><h2><span>' + esc(sec.kicker || '') + '</span>' + esc(sec.title) +
+    '</h2><span class="count">' + (sec.items || []).length + ' أصناف</span></div>' + ORN +
+    '<ul class="dishes">' + items + '</ul>' + (sec.note ? '<p class="note">' + esc(sec.note) + '</p>' : '') + '</section>';
+}
+
+function coverHTML(r){
+  return '<section class="page cover">' +
+    (r.hero ? '<img class="cover-img" src="' + r.hero + '" alt="">' : '') +
+    '<div class="cover-shade"></div>' + brandHTML(r) + '<div class="cover-in">' +
+    '<span class="kicker">' + esc(r.name) + '</span>' +
+    '<h1>' + esc(r.line1) + '<br>' + esc(r.line2) + '</h1>' + ORN +
+    '<p>' + esc(r.desc) + '</p>' +
+    '<a class="cta" href="https://wa.me/' + esc(r.phone) + '">اطلب على واتساب</a></div>' +
+    '<div class="swipe"><i>&larr;</i> اسحب لعرض المنيو</div></section>';
+}
+
+function contactHTML(r){
+  var hours = (r.hours || []).map(function(h){ return '<li><b>' + esc(h[0]) + '</b><span>' + esc(h[1]) + '</span></li>'; }).join('');
+  return '<section class="page">' + brandHTML(r) + '<div class="p-head"><h2><span>آخر صفحة</span>الموقع والمواعيد</h2></div>' + ORN +
+    '<div class="info"><h3>العنوان</h3><p>' + esc(r.address).replace(/\|/g, '<br>') + '</p></div>' +
+    '<div class="info"><h3>مواعيد العمل</h3><ul class="hours">' + hours + '</ul></div>' +
+    '<div class="info"><h3>للطلب</h3><p>واتساب أو تليفون: ' + esc(r.phoneDisplay || r.phone) + '</p></div></section>';
+}
+
+function render(data){
+  var r = data.restaurant || {};
+  window.__R = r;
+  var pager = document.getElementById('pager');
+  pager.innerHTML = coverHTML(r) + (data.sections || []).map(sectionHTML).join('') + contactHTML(r);
+  document.getElementById('waBtn').href = 'https://wa.me/' + r.phone;
+  document.getElementById('callBtn').href = 'tel:+' + r.phone;
+  document.title = 'منيو | ' + (r.name || '');
+
+  var pages = pager.querySelectorAll('.page');
+  var dots = document.getElementById('dots');
+  dots.innerHTML = '';
+  for (var i = 0; i < pages.length; i++) { dots.appendChild(document.createElement('i')); }
+  var dotsArr = dots.querySelectorAll('i');
+  function setActive(){
+    var w = pager.clientWidth || 1;
+    var idx = Math.round(Math.abs(pager.scrollLeft) / w);
+    if (idx > pages.length - 1) idx = pages.length - 1;
+    for (var j = 0; j < dotsArr.length; j++) { dotsArr[j].className = (j === idx) ? 'on' : ''; }
+  }
+  pager.addEventListener('scroll', setActive, {passive:true});
+  window.addEventListener('resize', setActive);
+  setActive();
+  var m = location.search.match(/[?&]p=(\d+)/);
+  if (m) { var n = Math.min(parseInt(m[1], 10), pages.length - 1); pager.scrollLeft = -1 * n * pager.clientWidth; setActive(); }
+}
+
+fetch('menu.json?v=' + Date.now(), {cache:'no-store'})
+  .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(render)
+  .catch(function(e){
+    document.getElementById('pager').innerHTML =
+      '<section class="page"><div class="p-head"><h2>تعذر تحميل المنيو</h2></div><p class="note">حاول تحدّث الصفحة.</p></section>';
+    console.error(e);
+  });
+</script>
+</body>
+</html>
