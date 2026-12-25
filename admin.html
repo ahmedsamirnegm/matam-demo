@@ -44,6 +44,8 @@
   .ahead{display:flex;align-items:center;gap:.65rem;margin:.1rem 0 .9rem;
     padding-bottom:.7rem;border-bottom:1px solid rgba(216,162,74,.22)}
   .ahead .lk{flex:0 0 auto}
+  .ahead .lp{display:flex;align-items:center;justify-content:center;flex:0 0 auto;padding:4px 5px;border-radius:11px;
+    background:rgba(216,162,74,.13);box-shadow:inset 0 0 0 1px rgba(216,162,74,.30)}
   .ahead h1{font-size:1.22rem;margin:0;line-height:1.2}
   .ahead .nm{display:block;font-size:.74rem;font-weight:700;letter-spacing:.16em;color:var(--gold-2);margin-top:.15rem}
   .ahead .fit{margin-inline-start:auto;flex:0 0 auto}
@@ -52,7 +54,7 @@
 <body>
 
 <div id="screenLogin">
-  <div class="ahead"><img class="lk" src="logo-ahmed.png" alt="أحمد سمير" style="height:54px;width:auto"><div><h1>إدارة المنيو</h1></div></div>
+  <div class="ahead"><picture class="lp"><source srcset="logo-ahmed.webp" type="image/webp"><img class="lk" src="logo-ahmed.png" alt="أحمد سمير" style="height:54px;width:auto"></picture><div><h1>إدارة المنيو</h1></div></div>
   <p class="sub">الصفحة دي لصاحب المطعم بس. من غير الدخول، الزوار بيشوفوا المنيو ومايقدروش يعدّلوا حاجة.</p>
 
   <div class="card" id="boxSetup">
@@ -72,7 +74,7 @@
 </div>
 
 <div id="screenAdmin" class="hidden">
-  <div class="ahead"><img class="lk" src="logo-ahmed.png" alt="أحمد سمير" style="height:54px;width:auto"><div><h1>تعديل المنيو</h1></div><button class="small fit" id="btnLock">خروج</button></div>
+  <div class="ahead"><picture class="lp"><source srcset="logo-ahmed.webp" type="image/webp"><img class="lk" src="logo-ahmed.png" alt="أحمد سمير" style="height:54px;width:auto"></picture><div><h1>تعديل المنيو</h1></div><button class="small fit" id="btnLock">خروج</button></div>
   <p class="sub">عدّل الاسم أو السعر أو الصورة، وبعدها اضغط «حفظ ونشر». التغيير بيظهر على نفس لينك المنيو خلال دقيقة تقريبًا.</p>
 
   <div class="card" id="boxConn">
